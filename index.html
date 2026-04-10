@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharad Suraj Buranpur | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0ea;
+    --sidebar: #1e1a18;
+    --accent: #c8703a;
+    --accent2: #e8c9a0;
+    --text: #1e1a18;
+    --muted: #7a6e67;
+    --card: #ffffff;
+    --border: #e2d9d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--sidebar);
+    color: #f0ebe5;
+    padding: 48px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 22px;
+  }
+  .avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0.7;
+  }
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #3a3330;
+  }
+  .avatar-placeholder {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3a3330 0%, #5a4f47 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--accent2);
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    color: #f5f0ea;
+  }
+  .tagline {
+    font-size: 0.78rem;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #3a3330;
+    margin: 24px 0;
+  }
+
+  .sidebar-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7a6e67;
+    margin-bottom: 12px;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 32px;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #c8bfb8;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    background: #2e2825;
+    color: #f0ebe5;
+  }
+  .nav a .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .nav a:hover .dot, .nav a.active .dot { opacity: 1; }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7a6e67;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent2); }
+  .contact-link svg { flex-shrink: 0; }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    padding: 56px 60px;
+    max-width: 900px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent2);
+    color: #5a3a1a;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 520px;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s ease both;
+  }
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.2s; }
+  section:nth-child(4) { animation-delay: 0.3s; }
+  section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .card-badge {
+    font-size: 0.72rem;
+    background: #f5f0ea;
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+  .card-sub {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-item:hover {
+    border-color: var(--accent);
+    background: #fff8f3;
+  }
+  .skill-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #5a3a1a;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ── */
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    background: #f5f0ea;
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  }
+  .cert-org {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cert-name {
+    font-size: 0.87rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .cert-year {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .wrapper { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 28px 20px; gap: 16px; }
+    .content { padding: 32px 20px; }
+    .contact-links { flex-direction: row; flex-wrap: wrap; margin-top: 0; }
+    .nav { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <!-- Replace src with your photo, or remove img and keep the placeholder div -->
+      <img src="profile.jpg" class="avatar" alt="Sharad Suraj Buranpur"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="avatar-placeholder" style="display:none">S</div>
+    </div>
+
+    <div class="name">Sharad Suraj<br>Buranpur</div>
+    <div class="tagline">BTech CSE · Cybersecurity</div>
+
+    <div class="sidebar-label">Navigate</div>
+    <nav class="nav">
+      <a href="#about" class="active"><span class="dot"></span>About</a>
+      <a href="#education"><span class="dot"></span>Education</a>
+      <a href="#skills"><span class="dot"></span>Skills</a>
+      <a href="#projects"><span class="dot"></span>Projects</a>
+      <a href="#certifications"><span class="dot"></span>Certs</a>
+    </nav>
+
+    <div class="divider"></div>
+    <div class="sidebar-label">Contact</div>
+
+    <div class="contact-links">
+      <a href="mailto:sharad@email.com" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        sharad@email.com
+      </a>
+      <a href="https://linkedin.com/in/sharad" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/sharad" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="hero" id="about">
+      <div class="hero-eyebrow">Open to Opportunities</div>
+      <h1>Security-minded<br><em>developer</em> &amp; researcher.</h1>
+      <p class="hero-bio">
+        BTech Computer Science student specialising in Cybersecurity. Passionate about building secure systems, finding vulnerabilities before attackers do, and translating complex security concepts into practical solutions.
+      </p>
+    </div>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header"><h2>Education</h2></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Bachelor of Technology — Computer Science & Engineering</div>
+            <div class="card-sub">Specialisation: Cybersecurity</div>
+          </div>
+          <span class="card-badge">2022 – 2026</span>
+        </div>
+        <div class="card-desc">University Name, City · CGPA: X.X / 10</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Higher Secondary Certificate (12th)</div>
+            <div class="card-sub">Science — Physics, Chemistry, Maths & CS</div>
+          </div>
+          <span class="card-badge">2022</span>
+        </div>
+        <div class="card-desc">School Name, City · Percentage: XX%</div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header"><h2>Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-icon">PY</div>Python</div>
+        <div class="skill-item"><div class="skill-icon">C</div>C / C++</div>
+        <div class="skill-item"><div class="skill-icon">JS</div>JavaScript</div>
+        <div class="skill-item"><div class="skill-icon">SQ</div>SQL</div>
+        <div class="skill-item"><div class="skill-icon">LX</div>Linux</div>
+        <div class="skill-item"><div class="skill-icon">NW</div>Networking</div>
+        <div class="skill-item"><div class="skill-icon">NM</div>Nmap</div>
+        <div class="skill-item"><div class="skill-icon">BU</div>Burp Suite</div>
+        <div class="skill-item"><div class="skill-icon">MF</div>Metasploit</div>
+        <div class="skill-item"><div class="skill-icon">WS</div>Wireshark</div>
+        <div class="skill-item"><div class="skill-icon">GI</div>Git</div>
+        <div class="skill-item"><div class="skill-icon">DK</div>Docker</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header"><h2>Projects</h2></div>
+
+      <div class="project-card">
+        <div class="card-header">
+          <div class="card-title">Network Vulnerability Scanner</div>
+          <span class="card-badge">2024</span>
+        </div>
+        <div class="card-desc">
+          Built a Python-based automated vulnerability scanner that integrates Nmap and CVE databases to generate risk-scored reports for network infrastructure. Reduced manual audit time by ~60% during testing.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Nmap</span><span class="tag">CVE API</span><span class="tag">Networking</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-header">
+          <div class="card-title">Phishing Detection Browser Extension</div>
+          <span class="card-badge">2024</span>
+        </div>
+        <div class="card-desc">
+          Developed a Chrome extension using ML-based URL classification to flag phishing pages in real time. Trained on a dataset of 50k+ URLs with 94% accuracy.
+        </div>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span><span class="tag">ML</span><span class="tag">Chrome API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-header">
+          <div class="card-title">CTF Write-ups Repository</div>
+          <span class="card-badge">Ongoing</span>
+        </div>
+        <div class="card-desc">
+          Active participant in Capture The Flag competitions (TryHackMe, HackTheBox). Maintaining a public write-up repository covering web exploitation, reverse engineering, and forensics challenges.
+        </div>
+        <div class="project-tags">
+          <span class="tag">CTF</span><span class="tag">Web Exploitation</span><span class="tag">RE</span><span class="tag">Forensics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="section-header"><h2>Certifications</h2></div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-org">CompTIA</div>
+          <div class="cert-name">Security+</div>
+          <div class="cert-year">2024</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-org">Google</div>
+          <div class="cert-name">Cybersecurity Professional Certificate</div>
+          <div class="cert-year">2023</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-org">EC-Council</div>
+          <div class="cert-name">Certified Ethical Hacker (CEH)</div>
+          <div class="cert-year">2024</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-org">TryHackMe</div>
+          <div class="cert-name">SOC Level 1 Path</div>
+          <div class="cert-year">2023</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Smooth scroll + active nav
+  document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const sections = document.querySelectorAll('section, .hero');
+  const navLinks = document.querySelectorAll('.nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`.nav a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
